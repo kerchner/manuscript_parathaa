@@ -20,12 +20,17 @@ Options:
 
 opts <- docopt(doc)
 
+# Added by DWK
+opts <- list(p = '../parathaa',
+          s = '/workspace/manuscript_parathaa/input/silva.seed_v138_1.tax',
+          t = '/workspace/manuscript_parathaa/input/taxmap_slv_ssu_ref_138.1.txt')
 
 parathaaDir <- (opts$p)
 
 source(file.path(parathaaDir, "parathaa/utility/SILVA.species.editor.dev.R"))
 
 ## Read in SILVA 138.1 taxonomy for subsetting
+message('## Read in SILVA 138.1 taxonomy for subsetting')
 inFileTaxdata <- opts$t
 
 taxdata <- read.table(inFileTaxdata , header=T, fill=TRUE,sep='\t', quote="")
@@ -40,10 +45,12 @@ taxdata <- taxdata %>%
   separate(col=taxonomy, into=c("Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"), sep=";")
 
 ## Additional changes (getting rid of subspecies)
+message('## Additional changes (getting rid of subspecies)')
 taxdata <- SILVA.species.editor(taxdata)
 taxdata <- taxdata %>% filter(!is.na(Species))
 
 ## Read in seed db for exclusion
+message('## Read in seed db for exclusion')
 inFileSeedDB <- opts$s
 SeedTax <- read.table(inFileSeedDB , header=F, fill=TRUE,sep='\t')
 
@@ -59,6 +66,7 @@ taxdata_seedless <- taxdata %>%
 
 
 ## How many to sample from each Genus
+message('## How many to sample from each Genus')
 GenusCounts <- taxdata_seedless %>% dplyr::count(Genus)
 GenusCounts$subsetN <- pmin(pmax(20, ceiling(GenusCounts$n*0.01)), GenusCounts$n)
 ## Include only genera from seed for now

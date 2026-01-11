@@ -1016,7 +1016,7 @@ if(not args.skipBench):
     
     #add task to run IDTAXA on holdout1 data for benchmarking
     workflow.add_task(
-      "mkdir [args[0]]; mkdir [args[1]]",
+      "mkdir -p [args[0]]; mkdir -p [args[1]]",
       args=[IDTaxa_out, IDTaxa_out_holdout1],
       name="Making IDTaxa output directories"
     
@@ -1170,7 +1170,7 @@ if(not args.skipBench):
 
 ### V1V2
 workflow.add_task(
-    "mkdir [args[0]]; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [depends[1]] --output [args[2]] --threads [args[1]]"+add_sens,
+    "mkdir -p [args[0]]; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [depends[1]] --output [args[2]] --threads [args[1]]"+add_sens,
     depends=[GTDB_parathaa_DB_V1V2, GTDB_test_seqs_V1V2],
     targets=GTDB_outputs_V1V2_target,
     args=[GTDB_output, args.threads, GTDB_output_V1V2],
@@ -1217,7 +1217,7 @@ workflow.add_task(
 if(not args.benchonly):
     # Run parathaa on mock V4V5
     workflow.add_task(
-        "mkdir output/V4V5_Mock; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
+        "mkdir -p output/V4V5_Mock; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
         depends=[V4V5_db],
         args=[V4V5_mock_fasta, V4V5_mock_out, args.threads],
         targets=V4V5_mock_assignment,
@@ -1227,7 +1227,7 @@ if(not args.benchonly):
     # Run parathaa on mock V1V2
 
     workflow.add_task(
-        "mkdir output/V1V2_Mock; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
+        "mkdir -p output/V1V2_Mock; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
         depends=[V1V2_db],
         args=[V1V2_mock_fasta_uni, V1V2_mock_out, args.threads],
         targets=V1V2_mock_assignment,
@@ -1245,7 +1245,7 @@ if(not args.benchonly):
     
     # Run parathaa on Oral V4V5 data
     workflow.add_task(
-        "mkdir output/Oral_V4V5; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
+        "mkdir -p output/Oral_V4V5; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
         depends=[V4V5_db],
         args=[Oral_V4V5_reads, Oral_V4V5_out, args.threads],
         targets=Oral_V4V5_assignments,
@@ -1254,7 +1254,7 @@ if(not args.benchonly):
     
     # Run parathaa on Mine V4V5 data
     workflow.add_task(
-        "mkdir output/Mine_V4V5; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
+        "mkdir -p output/Mine_V4V5; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
         depends=[V4V5_db],
         args=[Mine_V4V5_reads, Mine_V4V5_out, args.threads],
         targets=Mine_V4V5_assignments,
@@ -1263,7 +1263,7 @@ if(not args.benchonly):
     
     # Run parathaa on Mine V1V3 data
     workflow.add_task(
-        "mkdir output/Mine_V1V3; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
+        "mkdir -p output/Mine_V1V3; parathaa_run_taxa_assignment --treeFiles [depends[0]] --query [args[0]] --output [args[1]] --threads [args[2]]",
         depends=[V1V3_db],
         args=[Mine_V1V3_reads, Mine_V1V3_out, args.threads],
         targets=Mine_V1V3_assignments,
@@ -1274,7 +1274,7 @@ if(not args.benchonly):
 
     # Oral V4V5
     workflow.add_task(
-        "mkdir [args[0]]; Rscript src/Generate_Comp_plots.R --query [depends[0]] --abund_tab [depends[1]] --parathaa_assign [depends[2]] --dada_db [depends[3]] --dada_db_sp [depends[4]] --output [args[0]]",
+        "mkdir -p [args[0]]; Rscript src/Generate_Comp_plots.R --query [depends[0]] --abund_tab [depends[1]] --parathaa_assign [depends[2]] --dada_db [depends[3]] --dada_db_sp [depends[4]] --output [args[0]]",
         depends=[Oral_V4V5_reads, Oral_V4V5_abundance_tab, Oral_V4V5_assignments, dada2_seed_db, dada2_seed_db_sp],
         args=[Oral_V4V5_out],
         targets=Oral_rds_plot,
@@ -1284,7 +1284,7 @@ if(not args.benchonly):
     
     #Mine V4V5
     workflow.add_task(
-        "mkdir [args[0]]; Rscript src/Generate_Comp_plots.R --query [depends[0]] --abund_tab [depends[1]] --parathaa_assign [depends[2]] --dada_db [depends[3]] --dada_db_sp [depends[4]] --output [args[0]]",
+        "mkdir -p [args[0]]; Rscript src/Generate_Comp_plots.R --query [depends[0]] --abund_tab [depends[1]] --parathaa_assign [depends[2]] --dada_db [depends[3]] --dada_db_sp [depends[4]] --output [args[0]]",
         depends=[Mine_V4V5_reads, Mine_V4V5_abundance_tab, Mine_V4V5_assignments, dada2_seed_db, dada2_seed_db_sp],
         args=[Mine_V4V5_out],
         targets=Mine_V4V5_rds_plot,
@@ -1293,7 +1293,7 @@ if(not args.benchonly):
     
     #Mine V1V3
     workflow.add_task(
-        "mkdir [args[0]]; Rscript src/Generate_Comp_plots.R --query [depends[0]] --abund_tab [depends[1]] --parathaa_assign [depends[2]] --dada_db [depends[3]] --dada_db_sp [depends[4]] --output [args[0]] --skip Species",
+        "mkdir -p [args[0]]; Rscript src/Generate_Comp_plots.R --query [depends[0]] --abund_tab [depends[1]] --parathaa_assign [depends[2]] --dada_db [depends[3]] --dada_db_sp [depends[4]] --output [args[0]] --skip Species",
         depends=[Mine_V1V3_reads, Mine_V1V3_abundance_tab, Mine_V1V3_assignments, dada2_seed_db, dada2_seed_db_sp],
         args=[Mine_V1V3_out],
         targets=Mine_V1V3_rds_plot,
